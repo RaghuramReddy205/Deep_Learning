@@ -1,8 +1,4 @@
-from pathlib import Path
-p=Path('/mnt/data/README_CUDA_Inference_Engine.md')
-r=p.read_text(encoding='utf-8')
-# Replace content with more polished expanded rendition
-r = r'''<div align="center">
+<div align="center">
 
 # ⚡ CUDA INFERENCE ENGINE
 ### 🧠 End-to-End CUDA-Optimised Deep Learning Inference Engine
@@ -386,6 +382,3 @@ Choose and add the appropriate license file (for example, `LICENSE` with MIT ter
 **CUDA Inference Engine** · *Accelerating the path from input to inference.*
 
 </div>
-'''
-p.write_text(r,encoding='utf-8')
-print(f"Enhanced README written: {p} ({p.stat().st_size} bytes)")

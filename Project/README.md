@@ -1,283 +1,246 @@
-# CUDA Inference Engine.
-### End-to-End CUDA-Optimised Deep Learning Inference Engine
+<div align="center">⚡ CUDA INFERENCE ENGINE
+🧠 End-to-End CUDA-Optimised Deep Learning Inference Engine
+From model input to GPU-powered predictions — a unified inference experience.
 
-<p align="center">
-  <strong>Accelerating deep learning inference through GPU computing and CUDA optimisation.</strong>
-</p>
+🌐 Live Demo · 📸 Screenshots · 🏗️ Architecture · 🚀 Getting Started
 
-<p align="center">
-  <a href="https://cudainterface.vercel.app/">Live Demo</a>
-</p>
+<!-- Add only badges that reflect the actual repository configuration. Replace OWNER/REPO. -->
 
----
 
-## 📌 Overview
 
-The **CUDA Inference Engine** is an end-to-end project focused on deep learning model inference with GPU acceleration. It explores how CUDA-enabled computing can help execute computationally intensive model operations efficiently, with an emphasis on the inference pipeline, performance observation, and an accessible web-based interface.
+</div>🌌 About the Project
+CUDA Inference Engine is an end-to-end deep learning project focused on GPU-accelerated model inference. It brings the core stages of an inference workflow into a cohesive experience: handling input data, preparing tensors, executing model predictions, processing results, and presenting outputs through a web interface.
 
-The project aims to connect the stages of a deep learning inference workflow—from model input and preprocessing through model execution to output generation—within a unified experience.
+The project explores the role of NVIDIA CUDA in accelerating compute-intensive inference workloads and provides a foundation for measuring and improving inference performance.
+💡 Vision: Make the inference pipeline easier to understand, interact with, and evaluate—from raw input to model output.
 
-> **Note:** This README describes the project's intended scope. Replace or refine implementation-specific statements to match the repository's actual code and deployed functionality.
+<div align="center">🎯 Explore the Live Application
+</div>🧭 Table of Contents
+- ✨ Highlights
+- 📸 Showcase
+- 🎯 Objectives
+- 🧩 Inference Workflow
+- 🏗️ System Architecture
+- 🛠️ Technology Stack
+- 📥 Input & Output
+- 📊 Performance Metrics
+- 🚀 Getting Started
+- 📁 Project Structure
+- 🔐 Deployment & Security
+- 🗺️ Roadmap
+- 🧪 Testing & Validation
+- 🤝 Contributing
+- 👨‍💻 Author
+- 📄 License
+✨ Highlights
+Capability	Description
+🧠 Deep Learning Inference	Run a trained model's forward pass for prediction.
+⚡ GPU Acceleration Focus	Explore CUDA-enabled execution on compatible hardware.
+🔄 End-to-End Pipeline	Organise input, preprocessing, inference, postprocessing, and output.
+🖥️ Web Experience	Access the deployed frontend through a browser.
+📈 Performance Evaluation	Structure measurements such as latency and throughput, when instrumented.
+🧱 Modular Design	Separate inference stages to make the workflow easier to maintain.
+📦 Model Artefact Workflow	Provide a foundation for model weights and deployment artefacts.
+🔬 Experiment-Friendly	Extend the project for benchmarking, optimisation, and model comparisons.
 
-## 🎯 Objectives
 
-- Understand and demonstrate an end-to-end deep learning inference workflow.
-- Explore GPU acceleration using NVIDIA CUDA.
-- Organise inference into clear pipeline stages.
-- Provide a web interface for interacting with the inference process.
-- Observe relevant execution and performance information where implemented.
-- Build a foundation for further inference optimisation.
+Accuracy note: The table describes the intended capabilities and project direction. Confirm each feature against the codebase before presenting it as implemented.
 
-## ✨ Features
+📸 Showcase
+Replace the paths below with screenshots captured from the actual running application. Relative paths keep images working on GitHub.
 
-Update this list to reflect the features currently available in the application.
-
-- **End-to-end inference workflow** — a structured flow from input to prediction.
-- **CUDA-oriented execution** — designed around GPU-accelerated deep learning inference.
-- **Interactive web interface** — access the project through its deployed frontend.
-- **Inference result presentation** — display model outputs in a user-friendly format.
-- **Performance analysis** — room to report latency, throughput, and GPU utilisation when these are measured.
-- **Modular pipeline** — separate stages for input handling, preprocessing, model execution, and postprocessing.
-
-## 🖥️ Live Demo
-
-Explore the deployed application:
-
-**https://cudainterface.vercel.app/**
-
-## 📸 Screenshots
-
-Add screenshots captured from the actual running application to the `screenshots/` directory. The Markdown below is ready to display them once the image files are added.
-
-### 1. Application Overview
-![CUDA Inference Engine - Application Overview](screenshots/overview.png)
-
-### 2. Inference Interface
-![CUDA Inference Engine - Inference Interface](screenshots/inference-interface.png)
-
-### 3. Inference Results
-![CUDA Inference Engine - Results](screenshots/inference-results.png)
-
-### 4. Performance Dashboard
-![CUDA Inference Engine - Performance Dashboard](screenshots/performance-dashboard.png)
-
-> **Screenshot setup:** Create a `screenshots` folder at the repository root and save the actual screenshots using the filenames shown above. Remove any screenshot section for screens that do not exist in your application.
-
-## 🧠 Inference Pipeline
-
-A typical inference pipeline can be represented as:
-
+<div align="center">🏠 Application Overview
+<img src="screenshots/overview.png" alt="CUDA Inference Engine application overview" width="92%"/>🎛️ Inference Interface
+<img src="screenshots/inference-interface.png" alt="Inference interface" width="92%"/>📊 Prediction / Results View
+<img src="screenshots/inference-results.png" alt="Inference results screen" width="92%"/>⚙️ Performance Dashboard
+<img src="screenshots/performance-dashboard.png" alt="Performance dashboard" width="92%"/></div><details>
+<summary>📷 Screenshot capture checklist</summary>- [ ] Capture the home/hero view at desktop resolution.
+- [ ] Capture the main inference interface with a representative input.
+- [ ] Capture the output/result view.
+- [ ] Capture metrics only if the application actually measures them.
+- [ ] Avoid including private keys, personal information, or sensitive data.
+- [ ] Save images in screenshots/ with the filenames used above.
+</details>🎯 Objectives
+- 📚 Understand the deep learning inference lifecycle.
+- ⚡ Explore GPU computing and CUDA acceleration concepts.
+- 🔁 Create a clear input-to-output pipeline.
+- 🧪 Establish reproducible inference evaluation practices.
+- 🖥️ Connect an interactive interface to an inference workflow.
+- 🧰 Build a base for future optimisation using tools such as TensorRT or ONNX Runtime, where appropriate.
+🧩 Inference Workflow
 ```mermaid
 flowchart TD
-    A[Input Data] --> B[Input Validation]
-    B --> C[Preprocessing]
-    C --> D[Load Trained Model]
-    D --> E[Transfer Data to GPU]
-    E --> F[CUDA-Accelerated Inference]
-    F --> G[Postprocessing]
-    G --> H[Prediction / Output]
-    H --> I[Display Results in UI]
+    A([📥 Input Data]) --> B[🛡️ Validate Input]
+    B --> C[🧹 Preprocess]
+    C --> D[🧠 Load Trained Model]
+    D --> E[📤 Transfer Tensor to GPU]
+    E --> F[⚡ CUDA-Enabled Forward Pass]
+    F --> G[🔧 Postprocess Output]
+    G --> H[📊 Prediction / Result]
+    H --> I[🖥️ Display in Interface]
 ```
-
-### Pipeline stages
-
-1. **Input:** Receive data such as an image, tensor, or supported input format.
-2. **Validation:** Verify that the input is supported and correctly formatted.
-3. **Preprocessing:** Resize, normalise, encode, or transform the input as required by the model.
-4. **Model loading:** Load the trained model and its required weights.
-5. **GPU transfer:** Transfer input tensors to the selected CUDA device when GPU execution is enabled.
-6. **Inference:** Execute the model's forward pass.
-7. **Postprocessing:** Convert raw model outputs into useful predictions.
-8. **Output:** Present the result and any supported performance information.
-
-*The exact input format, model architecture, and execution path depend on the implementation.*
-
-## 🏗️ System Architecture
-
+🔍 What happens at each stage?
+1. Input data: User supplies data in a format supported by the model.
+2. Validation: Check input format, dimensions, and required parameters.
+3. Preprocessing: Transform input data into the representation expected by the model.
+4. Model loading: Load the trained model and corresponding weights.
+5. Device transfer: Move tensors to a CUDA device when available and configured.
+6. Inference: Run the model's forward pass to obtain raw predictions.
+7. Postprocessing: Convert raw outputs into interpretable results.
+8. Presentation: Show predictions and available information in the UI.
+Exact input formats, model architecture, device behaviour, and pipeline details are implementation-dependent.
+🏗️ System Architecture
 ```mermaid
 flowchart LR
-    U[User] --> UI[Web Interface]
-    UI --> API[Inference API / Application Layer]
-    API --> PRE[Preprocessing]
-    PRE --> ENG[Inference Engine]
-    ENG --> GPU[NVIDIA GPU - CUDA]
-    ENG --> CPU[CPU Fallback - if implemented]
-    GPU --> POST[Postprocessing]
-    CPU --> POST
-    POST --> RES[Prediction Results]
-    RES --> UI
+    USER([👤 User]) --> FRONT[🖥️ Web Frontend]
+    FRONT --> API[🔌 Application / API Layer]
+    API --> VALID[🛡️ Input Validation]
+    VALID --> PRE[🧹 Preprocessing]
+    PRE --> ENGINE[🧠 Inference Engine]
+    ENGINE --> CUDA[⚡ CUDA GPU]
+    CUDA --> POST[🔧 Postprocessing]
+    POST --> RESULT[📊 Result Payload]
+    RESULT --> FRONT
 ```
+🧱 Architecture components
+Component	Responsibility
+Web frontend	Collect user input and render results
+Application/API layer	Coordinate requests and inference execution
+Input validation	Reject malformed or unsupported data
+Preprocessing	Prepare tensors or model inputs
+Inference engine	Execute model prediction
+CUDA device	Accelerate supported GPU computations
+Postprocessing	Convert raw model output to readable results
 
-The diagram is a conceptual architecture. Adjust the API, CPU fallback, and GPU components to match the actual application.
 
-## 🛠️ Technology Stack
+This is a conceptual architecture. Modify it to mirror the actual deployed design. In particular, the Vercel-hosted frontend does not imply that GPU inference itself runs on Vercel.
+🛠️ Technology Stack
+The deployed site and repository should be checked to confirm the exact stack. The following is a technology map—retain only technologies that are genuinely used.
+Layer	Candidate technology
+GPU compute	NVIDIA CUDA
+Deep learning framework	PyTorch
+Optimised inference	TensorRT / ONNX Runtime
+Backend service	Python / FastAPI
+Frontend	React / JavaScript / HTML / CSS
+Web deployment	Vercel
+Model artefacts	Checkpoints / ONNX / TensorRT engine, as applicable
 
-The precise stack should be confirmed from the project's source files. A typical CUDA inference project may use:
 
-| Layer | Technologies |
-|---|---|
-| GPU computing | NVIDIA CUDA, CUDA Runtime |
-| Model execution | PyTorch / TensorRT / ONNX Runtime (as applicable) |
-| Backend | Python, FastAPI or another inference service (if used) |
-| Frontend | React, JavaScript, HTML, CSS (if used) |
-| Model | Trained deep learning model |
-| Deployment | Vercel for the web frontend; separate inference hosting if required |
+<div align="center">GPU · CUDA · AI · Deep Learning · Web · Inference
+</div>📥 Input & 📤 Output
+📥 Input
+Inputs depend on the selected model and implementation. Examples may include:
+- Image or tensor data
+- Model-supported data formats
+- User-configured inference options
+- Pre-trained model weights or a configured model artefact
+📤 Output
+The inference workflow may return:
+- Prediction or classification result
+- Processed output
+- Confidence scores, if the model produces them
+- Latency, throughput, or resource metrics, if measured
+📊 Performance Metrics
+A robust evaluation should report measurements from a specific hardware and software environment—not estimated numbers.
+Metric	Meaning	Unit
+⏱️ Inference latency	Time to process one inference request	ms
+🚀 Throughput	Inputs processed per second	samples/sec
+🧮 GPU memory	Memory used by the inference workload	MB / GB
+📟 GPU utilisation	GPU activity during execution	%
+📦 Model size	Storage size of model artefact	MB
+🔁 Batch size	Number of inputs processed together	samples
 
-**Important:** Keep only the technologies that are actually used in this project. A Vercel frontend does not by itself mean CUDA inference runs on Vercel's serverless environment; GPU inference may require a separate GPU-backed service.
 
-## 📥 Input and 📤 Output
-
-### Input
-Depending on the model and application, the engine may accept:
-- Image, tensor, or other model-supported data
-- User-selected inference options
-- A model checkpoint or preconfigured model
-
-### Output
-- Model prediction or inference result
-- Processed output in the supported format
-- Execution latency or performance metrics, if instrumented
-
-## ⚡ Performance Evaluation
-
-For a meaningful performance evaluation, measure results on a specified device and with a reproducible workload.
-
-| Metric | Description |
-|---|---|
-| Inference latency (ms) | Time taken for one inference |
-| Throughput (samples/sec) | Number of inputs processed per second |
-| GPU utilisation (%) | Fraction of GPU activity during execution |
-| GPU memory usage (MB) | Memory consumed during inference |
-| Model size (MB) | Storage size of the model artefact |
-
-Do not add benchmark values until they have been measured. For fair CPU/GPU comparison, use the same model, input, batch size, warm-up procedure, and timing method.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Depending on the project's implementation, you may need:
-
+🧪 Benchmarking recommendations
+- Warm up the model before collecting measurements.
+- Keep input dimensions and batch size consistent.
+- Report GPU model, CUDA version, framework version, and precision.
+- Compare CPU and GPU only when both paths are supported.
+- Report averages and preferably variability across repeated runs.
+- Do not claim speedups without recorded measurements.
+🚀 Getting Started
+📋 Prerequisites
+Install the tools required by the actual project:
 - Git
-- Python 3.x
-- Node.js and npm (for a JavaScript frontend)
-- NVIDIA GPU
-- Compatible NVIDIA driver and CUDA Toolkit
-- Framework dependencies used by the project
-
-### Clone the repository
-
-```bash
+- Node.js and npm, if the frontend uses them
+- Python 3.x, if a Python service is included
+- NVIDIA GPU with a compatible driver/CUDA runtime, for local CUDA execution
+- The deep learning framework and dependencies specified by the repository
+1️⃣ Clone the repository
 git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd <YOUR_PROJECT_DIRECTORY>
-```
-
-### Install dependencies
-
-**Frontend (if applicable):**
-
-```bash
+2️⃣ Install frontend dependencies (if applicable)
 npm install
-```
-
-**Python backend (if applicable):**
-
-```bash
+3️⃣ Set up Python environment (if applicable)
 python -m venv .venv
-```
-
-Activate the environment:
-
-```bash
+Activate it:
 # Windows
 .venv\Scripts\activate
-
 # Linux / macOS
 source .venv/bin/activate
-```
-
-Install the project's Python dependencies:
-
-```bash
+Install project dependencies:
 pip install -r requirements.txt
-```
-
-### Run the application
-
-Use the commands defined in the project's `package.json`, backend entry point, and deployment configuration. For example, a Vite-based frontend commonly runs with:
-
-```bash
+4️⃣ Run the application
+Use the commands defined by the project's actual scripts. Common examples:
 npm run dev
-```
-
-A FastAPI backend commonly runs with:
-
-```bash
 uvicorn main:app --reload
-```
+⚠️ These commands are examples only; confirm the correct package scripts and backend entry point in the repository before running them.
 
-> These are common examples, not verified commands for this repository. Replace them with the project's actual scripts and entry points.
-
-## 📂 Suggested Repository Structure
-
-```text
+📁 Project Structure
+A possible organisation for a modular inference project:
 CUDA-Inference-Engine/
-├── frontend/                 # Web interface (if separate)
-├── backend/                  # API and inference logic (if applicable)
-├── models/                   # Model files / configuration
-├── inference/                 # Inference pipeline
-├── screenshots/               # README screenshots
-├── requirements.txt           # Python dependencies
-├── package.json               # Frontend scripts and dependencies
-└── README.md
-```
+├── 📂 frontend/              # Web user interface (if separate)
+├── 📂 backend/               # API / service layer (if applicable)
+├── 📂 inference/             # Inference pipeline logic
+├── 📂 models/                # Model configs and artefacts
+├── 📂 screenshots/           # README screenshots
+├── 📂 tests/                 # Unit and integration tests
+├── 📄 requirements.txt        # Python dependencies
+├── 📄 package.json            # Frontend dependencies/scripts
+└── 📄 README.md               # Project documentation
+Adapt this tree to the real repository structure rather than creating empty folders just to match the example.
+🔐 Deployment & Security
+- 🌐 The frontend is available at the live application.
+- ⚡ CUDA inference requires a compatible GPU execution environment.
+- 🔗 If frontend and inference API are separate, configure the API URL through environment variables.
+- 🔒 Never commit API keys, tokens, credentials, or private model artefacts.
+- 🛡️ Validate uploaded data and enforce file-size/type limits.
+- 🌍 Configure CORS to allow only the intended origins.
+- 📦 Pin dependencies and document the runtime environment for reproducibility.
+🗺️ Roadmap
+Potential next steps—mark an item complete only after it has been implemented.
+- [ ] 🧪 Add reproducible benchmark reports
+- [ ] 📊 Visualise latency and throughput
+- [ ] ⚖️ Compare CPU and CUDA inference (if CPU path exists)
+- [ ] 📦 Add ONNX export / runtime support
+- [ ] 🚀 Explore TensorRT optimisation
+- [ ] 🔁 Support batch inference
+- [ ] 🧠 Add model selection and versioning
+- [ ] 📈 Add GPU memory/utilisation monitoring
+- [ ] 📄 Export experiment results
+- [ ] 🐳 Add container-based reproducible deployment
+🧪 Testing & Validation
+Recommended validation checklist:
+- [ ] Validate supported input format and dimensions.
+- [ ] Confirm output structure for a representative sample.
+- [ ] Test invalid or missing input handling.
+- [ ] Confirm device selection behaviour (CUDA / CPU, if supported).
+- [ ] Record model loading and inference latency separately where possible.
+- [ ] Re-run tests after model or dependency updates.
+🤝 Contributing
+Contributions, ideas, and constructive feedback are welcome.
+1. Fork the repository.
+2. Create a feature branch: git checkout -b feature/your-feature
+3. Commit your changes: git commit -m "Add: your feature"
+4. Push the branch: git push origin feature/your-feature
+5. Open a Pull Request with a clear description and testing notes.
+Please keep contributions focused, documented, and reproducible.
+👨‍💻 Author
+<div align="center">S. Raghuram Reddy
+🎓 Computer Science and Information Technology (CSIT)
 
-This is a suggested layout. Preserve the structure that exists in your repository.
-
-## 🔐 Deployment Notes
-
-- The frontend can be hosted on a platform such as Vercel.
-- CUDA execution requires a compatible GPU environment and CUDA runtime.
-- If the frontend and GPU inference service are hosted separately, configure the API endpoint securely.
-- Do not commit API keys, credentials, private model files, or environment secrets.
-- Configure CORS and input validation for any exposed inference API.
-
-## 🔮 Future Enhancements
-
-- TensorRT optimisation and engine conversion
-- ONNX model support, if suitable
-- CPU versus GPU benchmarking
-- Batch inference
-- Dynamic batching and asynchronous execution
-- Model selection and versioning
-- GPU memory and utilisation monitoring
-- Exportable inference reports
-- Containerised deployment for reproducibility
-
-## 🎓 Learning Outcomes
-
-- Understanding the deep learning inference lifecycle
-- Familiarity with GPU acceleration concepts
-- Understanding data preprocessing and postprocessing
-- Learning how a web interface can interact with an inference service
-- Measuring and interpreting inference performance
-- Applying deployment and software engineering practices to an ML project
-
-## 👨‍💻 Author
-
-**S. Raghuram Reddy**
-
-Computer Science and Information Technology (CSIT)
-
----
-
-## 📄 License
-
-Add the license that applies to this project (for example, MIT) and include the corresponding `LICENSE` file. Do not claim a license unless one has been selected.
-
----
-
-<p align="center">
-  <strong>CUDA Inference Engine</strong><br/>
-  GPU-accelerated deep learning inference, from input to output.
-</p>
+🌐 Live Project
+</div>📄 License
+Choose and add the appropriate license file (for example, LICENSE with MIT terms) before describing this project as open source. Until then, the license is unspecified.
+<div align="center">⭐ If this project interests you, explore the live demo!
+CUDA Inference Engine · Accelerating the path from input to inference.

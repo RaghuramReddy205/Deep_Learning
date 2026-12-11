@@ -1,0 +1,6 @@
+{
+  "name": "CUDA Inference Engine",
+  "description": "End-to-End CUDA-Optimised Deep Learning Inference Engine — Interactive 3D GPU Architecture, Live Vision Inference, Real-Time Attention Tensor Graph, and TensorRT Benchmarks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,4 +1,4 @@
-# CUDA Inference Engine
+# CUDA Inference Engine.
 ### End-to-End CUDA-Optimised Deep Learning Inference Engine
 
 <p align="center">
